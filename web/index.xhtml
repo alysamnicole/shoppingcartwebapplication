@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+
+<!-- index.xhtml -->
+<!-- Shopping page: Select a book -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+   <h:head>
+      <title>Book Selection Page</title>
+   </h:head>
+   <h:body>
+      <h1>Online Book Store</h1>
+      
+      <p>You have made <strong>#{cart.numberOfSelections}</strong> selection(s).</p>
+      
+      <h3>Select a Book</h3>
+      
+    <h:form>
+        <h:selectOneRadio value="#{cart.selection}" required="true"
+                     requiredMessage="Please choose a book.">
+        <f:selectItem itemValue="java" itemLabel="Java How to Program ($50)" />
+        <f:selectItem itemValue="cpp" itemLabel="C++ How to Program ($55)" />
+        <f:selectItem itemValue="iphone" itemLabel="iPhone for Programmers ($40)" />
+        <f:selectItem itemValue="android" itemLabel="Android for Programmers ($45)" />
+    </h:selectOneRadio>
+
+   <h:commandButton value="Add to Cart" action="#{cart.addToCart}" />
+</h:form>
+
+      
+      <p>
+         <h:link value="View Shopping Cart" outcome="cart" />
+      </p>
+   </h:body>
+</html>
+
